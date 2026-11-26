@@ -644,7 +644,7 @@ renderHistory();
 
       if (outgrowUser?.id !== user.id) return;
 
-      savePendingDeletions([]);
+      
 
       const { data: freshRows, error: freshError } =
         await outgrowSupabase
@@ -722,6 +722,7 @@ renderHistory();
       }
 
       if (outgrowUser?.id === user.id) {
+       savePendingDeletions([]); 
         cloudReady = true;
         cloudStatus(
           "Synced " + allEntries.length +
