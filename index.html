@@ -722,7 +722,15 @@ renderHistory();
       }
 
       if (outgrowUser?.id === user.id) {
-       savePendingDeletions([]); 
+       const completedIds = new Set(
+  pending.map(deletion => String(deletion.id))
+);
+
+savePendingDeletions(
+  getPendingDeletions().filter(
+    deletion => !completedIds.has(String(deletion.id))
+  )
+); 
         cloudReady = true;
         cloudStatus(
           "Synced " + allEntries.length +
